@@ -8,7 +8,6 @@ import br.com.daumup.backend.domain.model.User;
 import br.com.daumup.backend.exception.ResourceNotFoundException;
 import br.com.daumup.backend.repository.HabitLogRepository;
 import br.com.daumup.backend.repository.HabitRepository;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -17,22 +16,30 @@ import java.util.List;
 import java.util.UUID;
 
 @Service
-@RequiredArgsConstructor
 public class HabitService {
 
     private final HabitRepository habitRepository;
     private final HabitLogRepository habitLogRepository;
     private final UserService userService;
 
+    public HabitService(
+        HabitRepository habitRepository,
+        HabitLogRepository habitLogRepository,
+        UserService userService
+    ) {
+        this.habitRepository = habitRepository;
+        this.habitLogRepository = habitLogRepository;
+        this.userService = userService;
+    }
+
     @Transactional
     public HabitResponse create(CreateHabitRequest request) {
         User user = userService.findEntityById(request.userId());
 
-        Habit habit = Habit.builder()
-            .user(user)
-            .name(request.name())
-            .description(request.description())
-            .build();
+        Habit habit = new Habit();
+        habit.setUser(user);
+        habit.setName(request.name());
+        habit.setDescription(request.description());
 
         return HabitResponse.fromEntity(habitRepository.save(habit), false);
     }
@@ -62,7 +69,11 @@ public class HabitService {
             habit.setCurrentStreak(Math.max(0, habit.getCurrentStreak() - 1));
             return HabitResponse.fromEntity(habitRepository.save(habit), false);
         } else {
-            habitLogRepository.save(HabitLog.builder().habit(habit).completedDate(today).build());
+            HabitLog log = new HabitLog();
+            log.setHabit(habit);
+            log.setCompletedDate(today);
+            habitLogRepository.save(log);
+
             int updatedStreak = habitLogRepository.existsByHabitIdAndCompletedDate(habitId, today.minusDays(1))
                 ? habit.getCurrentStreak() + 1
                 : 1;
