@@ -15,10 +15,16 @@ public record UserResponse(
     String phone,
     LocalDate birthDate,
     String address,
+    String photoPath,
     LocalTime wakingHour,
-    LocalTime sleepingHour
+    LocalTime sleepingHour,
+    String token
 ) {
     public static UserResponse fromEntity(User user) {
+        return fromEntity(user, null);
+    }
+
+    public static UserResponse fromEntity(User user, String token) {
         String display = (user.getPreferredName() != null && !user.getPreferredName().isBlank())
             ? user.getPreferredName()
             : user.getFullName().split(" ")[0];
@@ -33,8 +39,10 @@ public record UserResponse(
             user.getPhone(),
             user.getBirthDate(),
             user.getAddress(),
+            user.getPhotoPath(),
             user.getWakingHour(),
-            user.getSleepingHour()
+            user.getSleepingHour(),
+            token
         );
     }
 }

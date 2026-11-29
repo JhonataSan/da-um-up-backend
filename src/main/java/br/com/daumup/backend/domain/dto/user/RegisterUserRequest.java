@@ -24,5 +24,6 @@ public record RegisterUserRequest(
 
     String phone,
     LocalDate birthDate,
-    String address
+    String address,
+    String photoPath
 ) {}
