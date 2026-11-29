@@ -7,7 +7,6 @@ import br.com.daumup.backend.repository.HabitLogRepository;
 import br.com.daumup.backend.repository.HabitRepository;
 import br.com.daumup.backend.repository.MoodEntryRepository;
 import br.com.daumup.backend.repository.TaskRepository;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -16,7 +15,6 @@ import java.time.LocalTime;
 import java.util.UUID;
 
 @Service
-@RequiredArgsConstructor
 public class HomeService {
 
     private final UserService userService;
@@ -24,6 +22,20 @@ public class HomeService {
     private final HabitRepository habitRepository;
     private final HabitLogRepository habitLogRepository;
     private final MoodEntryRepository moodEntryRepository;
+
+    public HomeService(
+        UserService userService,
+        TaskRepository taskRepository,
+        HabitRepository habitRepository,
+        HabitLogRepository habitLogRepository,
+        MoodEntryRepository moodEntryRepository
+    ) {
+        this.userService = userService;
+        this.taskRepository = taskRepository;
+        this.habitRepository = habitRepository;
+        this.habitLogRepository = habitLogRepository;
+        this.moodEntryRepository = moodEntryRepository;
+    }
 
     @Transactional(readOnly = true)
     public HomeSummaryResponse getHomeSummary(UUID userId) {

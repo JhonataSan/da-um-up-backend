@@ -1,7 +1,6 @@
 package br.com.daumup.backend.domain.model;
 
 import jakarta.persistence.*;
-import lombok.*;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -11,11 +10,6 @@ import java.util.UUID;
 @Table(name = "mood_entries", uniqueConstraints = {
     @UniqueConstraint(columnNames = {"user_id", "entry_date"})
 })
-@Getter
-@Setter
-@NoArgsConstructor
-@AllArgsConstructor
-@Builder
 public class MoodEntry {
 
     @Id
@@ -30,16 +24,18 @@ public class MoodEntry {
     private LocalDate entryDate;
 
     @Column(nullable = false)
-    private int moodScore; // 1 (Muito mal) a 5 (Excelente)
+    private int moodScore;
 
     @Column(nullable = false)
-    private int energyLevel; // 1 (Esgotado) a 5 (Máxima energia)
+    private int energyLevel;
 
     @Column(length = 500)
     private String note;
 
     @Column(nullable = false)
     private LocalDateTime updatedAt;
+
+    public MoodEntry() {}
 
     @PrePersist
     @PreUpdate
@@ -49,4 +45,25 @@ public class MoodEntry {
             this.entryDate = LocalDate.now();
         }
     }
+
+    public UUID getId() { return id; }
+    public void setId(UUID id) { this.id = id; }
+
+    public User getUser() { return user; }
+    public void setUser(User user) { this.user = user; }
+
+    public LocalDate getEntryDate() { return entryDate; }
+    public void setEntryDate(LocalDate entryDate) { this.entryDate = entryDate; }
+
+    public int getMoodScore() { return moodScore; }
+    public void setMoodScore(int moodScore) { this.moodScore = moodScore; }
+
+    public int getEnergyLevel() { return energyLevel; }
+    public void setEnergyLevel(int energyLevel) { this.energyLevel = energyLevel; }
+
+    public String getNote() { return note; }
+    public void setNote(String note) { this.note = note; }
+
+    public LocalDateTime getUpdatedAt() { return updatedAt; }
+    public void setUpdatedAt(LocalDateTime updatedAt) { this.updatedAt = updatedAt; }
 }
